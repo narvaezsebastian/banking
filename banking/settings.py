@@ -74,9 +74,18 @@ WSGI_APPLICATION = 'banking.wsgi.application'
 
 DATABASES = {
     'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'HOST': 'Localhost',
+        'NAME': 'banking',
+        'USER': 'postgres',
+        'PASSWORD' : '1251',
+        'PORT': '5432',
+    },
+    'Local':{
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': BASE_DIR / 'banking.sqlite3',
     }
+
 }
 
 
