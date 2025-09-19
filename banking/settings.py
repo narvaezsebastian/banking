@@ -85,11 +85,18 @@ DATABASES = {
         'PASSWORD': env('DB_PASSWORD'),
         'PORT': env('DB_PORT', default='5432'),
     },
-    'Local':{
-        'ENGINE': 'django.db.backends.sqlite3',
+    'supabase':{
+        'ENGINE': 'django.db.backends.postgresql',
+        'HOST': env('SUPA_DB_HOST'),
+        'NAME': env('SUPA_DB_NAME'),
+        'USER': env('SUPA_DB_USER'),
+        'PASSWORD': env('SUPA_DB_PASSWORD'),
+        'PORT': env('SUPA_DB_PORT'),
+    },
+    'local':{
+        'ENGINE': 'django.db.backends.postgresql3',
         'NAME': BASE_DIR / 'banking.sqlite3',
     }
-
 }
 
 
