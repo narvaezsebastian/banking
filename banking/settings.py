@@ -12,9 +12,11 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 
 from pathlib import Path
 from environs import Env
-# Inicializar environs
-env = Env()
-env.read_env()
+
+#
+env= Env()
+Env.read_env()
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -23,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!a^d0d814(_f4mfqy=p(40p=9#zw8z+372-_9+x5(7tw^&&h(7'
+SECRET_KEY = 'django-insecure-s5$reqek5fyr2x+hx+ct8m=g*pr)y-2-(4%wkupw(_c8m#v%(l'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -34,13 +36,14 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'autentication',
+    'authentication',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django_filters'
 ]
 
 MIDDLEWARE = [
@@ -58,7 +61,7 @@ ROOT_URLCONF = 'banking.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'], # agrega esta línea
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -70,8 +73,13 @@ TEMPLATES = [
     },
 ]
 
+
+
 WSGI_APPLICATION = 'banking.wsgi.application'
 
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static'] # carpeta para css/js
+STATIC_ROOT = BASE_DIR / 'staticfiles' # para collectstatic en producción
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
@@ -82,21 +90,26 @@ DATABASES = {
         'HOST': env('DB_HOST', default='localhost'),
         'NAME': env('DB_NAME'),
         'USER': env('DB_USER'),
-        'PASSWORD': env('DB_PASSWORD'),
-        'PORT': env('DB_PORT', default='5432'),
+        'PASSWORD':env('DB_PASSWORD'),
+        'PORT':env('DB_PORT', default = '5432')
+        
+        
     },
-    'supabase':{
+    
+    'supabase': {
         'ENGINE': 'django.db.backends.postgresql',
-        'HOST': env('SUPA_DB_HOST'),
-        'NAME': env('SUPA_DB_NAME'),
-        'USER': env('SUPA_DB_USER'),
-        'PASSWORD': env('SUPA_DB_PASSWORD'),
-        'PORT': env('SUPA_DB_PORT'),
+        'HOST': env('S_DB_HOST'),
+        'NAME': env('S_DB_NAME'),
+        'USER': env('S_DB_USER'),
+        'PASSWORD':env('S_DB_PASSWORD'),
+        'PORT':env('S_DB_PORT'),
     },
+    
     'local':{
-        'ENGINE': 'django.db.backends.postgresql3',
+         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'banking.sqlite3',
     }
+    
 }
 
 
