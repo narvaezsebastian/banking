@@ -105,10 +105,8 @@ DATABASES = {
         'PORT':env('S_DB_PORT'),
     },
     
-    'local':{
-         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'banking.sqlite3',
-    }
+    
+    
     
 }
 
